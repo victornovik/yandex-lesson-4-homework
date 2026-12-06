@@ -10,7 +10,7 @@
                 <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p&gt;pymongo-api&lt;br&gt;1 instance&lt;br&gt;:8080&lt;/p&gt;" vertex="1">
                     <mxGeometry height="90" width="160" x="210" y="335" as="geometry"/>
                 </mxCell>
-                <mxCell id="router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="mongos_router&lt;br&gt;(mongos)&lt;br&gt;:27020" vertex="1">
+                <mxCell id="router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="mongos_router&lt;br&gt;(mongos)&lt;br&gt;:27021" vertex="1">
                     <mxGeometry height="90" width="160" x="450" y="335" as="geometry"/>
                 </mxCell>
                 <mxCell id="cfg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="configSrv&lt;br&gt;(mongod)&lt;br&gt;:27017" vertex="1">
@@ -85,13 +85,13 @@
                 <mxCell id="g3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;fillColor=none;strokeColor=#9673a6;fontStyle=1;" value="Replica set shard3 (3 реплики)" vertex="1">
                     <mxGeometry height="150" width="390" x="800" y="550" as="geometry"/>
                 </mxCell>
-                <mxCell id="s31" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#c3a6d8;strokeColor=#9673a6;fontStyle=1;" value="shard3-1&lt;br&gt;PRIMARY&lt;br&gt;:27021" vertex="1">
+                <mxCell id="s31" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#c3a6d8;strokeColor=#9673a6;fontStyle=1;" value="shard3-1&lt;br&gt;PRIMARY&lt;br&gt;:27020" vertex="1">
                     <mxGeometry height="70" width="90" x="815" y="585" as="geometry"/>
                 </mxCell>
-                <mxCell id="s32" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3-2&lt;br&gt;SECONDARY&lt;br&gt;:27021" vertex="1">
+                <mxCell id="s32" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3-2&lt;br&gt;SECONDARY&lt;br&gt;:27020" vertex="1">
                     <mxGeometry height="70" width="90" x="945" y="585" as="geometry"/>
                 </mxCell>
-                <mxCell id="s33" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3-3&lt;br&gt;SECONDARY&lt;br&gt;:27021" vertex="1">
+                <mxCell id="s33" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3-3&lt;br&gt;SECONDARY&lt;br&gt;:27020" vertex="1">
                     <mxGeometry height="70" width="90" x="1075" y="585" as="geometry"/>
                 </mxCell>
                 <mxCell id="r3a" edge="1" parent="1" source="s31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" target="s32" value="">
