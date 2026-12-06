@@ -14,22 +14,22 @@ docker compose up -d
 ./scripts/mongo-init.sh
 ```
 
+или
+
+```powershell
+@"
+use somedb
+for(var i = 0; i < 1000; i++) db.helloDoc.insertOne({age:i, name:"ly"+i})
+"@ | docker compose exec -T mongodb1 mongosh
+
+```
+
 ## Как проверить
 
 ### Если вы запускаете проект на локальной машине
 
 Откройте в браузере http://localhost:8080
 
-### Если вы запускаете проект на предоставленной виртуальной машине
-
-Узнать белый ip виртуальной машины
-
-```shell
-curl --silent http://ifconfig.me
-```
-
-Откройте в браузере http://<ip виртуальной машины>:8080
-
 ## Доступные эндпоинты
 
-Список доступных эндпоинтов, swagger http://<ip виртуальной машины>:8080/docs
+Список доступных эндпоинтов, swagger http://localhost:8080/docs
