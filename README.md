@@ -2,7 +2,7 @@
 
 ## Как запустить кластер
 
-Перейдите к [инструкции](mongo-sharding-replication-caching/README.md) и пройдите её
+Перейдите к [инструкции](mongo-sharding-replication-caching/README.md) и пройдите её в директории `mongo-sharding-replication-caching`
 
 ## Диаграммы
 
