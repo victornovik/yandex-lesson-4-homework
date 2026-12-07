@@ -32,4 +32,4 @@ for(var i = 0; i < 1000; i++) db.helloDoc.insertOne({age:i, name:"ly"+i})
 
 ## Доступные эндпоинты
 
-Список доступных эндпоинтов, swagger http://localhost:8080/docs
+Список доступных эндпоинтов http://localhost:8080/docs
