@@ -1,0 +1,224 @@
+name: mongo-sharding-replication-caching
+
+services:
+  # Сервер конфигурации
+  configSrv:
+    container_name: configSrv
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--configsvr",
+        "--replSet",
+        "config_server",
+        "--port",
+        "27017",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - config_data:/data/db
+
+  # Шард 1 (replica set shard1: 3 реплики)
+  shard1-1:
+    container_name: shard1-1
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard1",
+        "--port",
+        "27018",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard1_1_data:/data/db
+
+  shard1-2:
+    container_name: shard1-2
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard1",
+        "--port",
+        "27018",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard1_2_data:/data/db
+
+  shard1-3:
+    container_name: shard1-3
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard1",
+        "--port",
+        "27018",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard1_3_data:/data/db
+
+  # Шард 2 (replica set shard2: 3 реплики)
+  shard2-1:
+    container_name: shard2-1
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard2",
+        "--port",
+        "27019",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard2_1_data:/data/db
+
+  shard2-2:
+    container_name: shard2-2
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard2",
+        "--port",
+        "27019",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard2_2_data:/data/db
+
+  shard2-3:
+    container_name: shard2-3
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard2",
+        "--port",
+        "27019",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard2_3_data:/data/db
+
+  # Шард 3 (replica set shard3: 3 реплики)
+  shard3-1:
+    container_name: shard3-1
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard3",
+        "--port",
+        "27020",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard3_1_data:/data/db
+
+  shard3-2:
+    container_name: shard3-2
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard3",
+        "--port",
+        "27020",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard3_2_data:/data/db
+
+  shard3-3:
+    container_name: shard3-3
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongod",
+        "--shardsvr",
+        "--replSet",
+        "shard3",
+        "--port",
+        "27020",
+        "--bind_ip_all",
+      ]
+    volumes:
+      - shard3_3_data:/data/db
+
+  # Балансировщик запросов
+  mongos_router:
+    container_name: mongos_router
+    image: dh-mirror.gitverse.ru/mongo:latest
+    command:
+      [
+        "mongos",
+        "--configdb",
+        "config_server/configSrv:27017",
+        "--port",
+        "27021",
+        "--bind_ip_all",
+      ]
+    restart: on-failure
+    depends_on:
+      - configSrv
+      - shard1-1
+      - shard1-2
+      - shard1-3
+      - shard2-1
+      - shard2-2
+      - shard2-3
+      - shard3-1
+      - shard3-2
+      - shard3-3
+    ports:
+      - 27021:27021
+
+  redis:
+    image: redis:7-alpine
+
+  pymongo_api:
+    container_name: pymongo_api
+    build:
+      context: api_app
+      dockerfile: Dockerfile
+    depends_on:
+      - mongos_router
+      - redis
+    ports:
+      - 8080:8080
+    environment:
+      MONGODB_URL: "mongodb://mongos_router:27021"
+      MONGODB_DATABASE_NAME: "somedb"
+      REDIS_URL: "redis://redis:6379"
+
+volumes:
+  config_data:
+  shard1_1_data:
+  shard1_2_data:
+  shard1_3_data:
+  shard2_1_data:
+  shard2_2_data:
+  shard2_3_data:
+  shard3_1_data:
+  shard3_2_data:
+  shard3_3_data:

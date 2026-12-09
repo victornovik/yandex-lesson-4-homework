@@ -1,0 +1,61 @@
+<mxfile host="65bd71144e">
+    <diagram name="Page-1" id="-H_mtQnk-PTXWXPvYvuk">
+        <mxGraphModel dx="2199" dy="698" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Client" vertex="1">
+                    <mxGeometry height="85" width="130" x="-40" y="337.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p&gt;pymongo-api&lt;br&gt;1 instance&lt;br&gt;:8080&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="90" width="160" x="210" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="mongos_router&lt;br&gt;(mongos)&lt;br&gt;:27021" vertex="1">
+                    <mxGeometry height="90" width="160" x="450" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="cfg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="configSrv&lt;br&gt;(mongod)&lt;br&gt;:27017" vertex="1">
+                    <mxGeometry height="65" width="100" x="480" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="s1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard1&lt;br&gt;:27018" vertex="1">
+                    <mxGeometry height="65" width="100" x="830" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard2&lt;br&gt;:27019" vertex="1">
+                    <mxGeometry height="65" width="100" x="830" y="347.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3&lt;br&gt;:27020" vertex="1">
+                    <mxGeometry height="65" width="100" x="830" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="api" value="HTTP">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="router" value="">
+                    <mxGeometry relative="1" x="0.0036" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="cfg" value="Конфигурация шардов">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="s1" value="Запрос данных&amp;nbsp;&lt;div&gt;в шарде 1&lt;/div&gt;">
+                    <mxGeometry relative="1" x="-0.0311" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="360"/>
+                            <mxPoint x="660" y="258"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="s2" value="Запрос данных&lt;div&gt;в шарде 2&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="s3" value="Запрос данных&amp;nbsp;&lt;div&gt;в шарде 3&lt;/div&gt;">
+                    <mxGeometry relative="1" x="-0.0436" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="660" y="400"/>
+                            <mxPoint x="660" y="512.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

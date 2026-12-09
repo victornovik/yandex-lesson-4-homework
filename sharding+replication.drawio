@@ -1,0 +1,119 @@
+<mxfile host="65bd71144e">
+    <diagram name="Page-1" id="-H_mtQnk-PTXWXPvYvuk">
+        <mxGraphModel dx="2672" dy="862" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Client" vertex="1">
+                    <mxGeometry height="85" width="130" x="-40" y="337.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p&gt;pymongo-api&lt;br&gt;1 instance&lt;br&gt;:8080&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="90" width="160" x="210" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="mongos_router&lt;br&gt;(mongos)&lt;br&gt;:27021" vertex="1">
+                    <mxGeometry height="90" width="160" x="450" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="cfg" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="configSrv&lt;br&gt;(mongod)&lt;br&gt;:27017" vertex="1">
+                    <mxGeometry height="65" width="100" x="480" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="api" value="HTTP">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="router" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="cfg" value="Конфигурация шардов">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;fillColor=none;strokeColor=#9673a6;fontStyle=1;" value="Replica set shard1 (3 реплики)" vertex="1">
+                    <mxGeometry height="150" width="390" x="800" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6bLx9R-J6jXssJeKbP5-2" edge="1" parent="1" source="s11" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;dashed=1;" target="s12">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s11" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#c3a6d8;strokeColor=#9673a6;fontStyle=1;" value="shard1-1&lt;br&gt;PRIMARY&lt;br&gt;:27018" vertex="1">
+                    <mxGeometry height="70" width="90" x="815" y="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="s12" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard1-2&lt;br&gt;SECONDARY&lt;br&gt;:27018" vertex="1">
+                    <mxGeometry height="70" width="90" x="945" y="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="s13" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard1-3&lt;br&gt;SECONDARY&lt;br&gt;:27018" vertex="1">
+                    <mxGeometry height="70" width="90" x="1075" y="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1b" edge="1" parent="1" source="s11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="s13" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="860" y="190"/>
+                            <mxPoint x="1120" y="190"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="q1" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="g1" value="Запрос данных в шарде 1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="700" y="380"/>
+                            <mxPoint x="700" y="135"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;fillColor=none;strokeColor=#9673a6;fontStyle=1;" value="Replica set shard2 (3 реплики)" vertex="1">
+                    <mxGeometry height="150" width="390" x="800" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="s21" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#c3a6d8;strokeColor=#9673a6;fontStyle=1;" value="shard2-1&lt;br&gt;PRIMARY&lt;br&gt;:27019" vertex="1">
+                    <mxGeometry height="70" width="90" x="815" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="s22" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard2-2&lt;br&gt;SECONDARY&lt;br&gt;:27019" vertex="1">
+                    <mxGeometry height="70" width="90" x="945" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="s23" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard2-3&lt;br&gt;SECONDARY&lt;br&gt;:27019" vertex="1">
+                    <mxGeometry height="70" width="90" x="1075" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2a" edge="1" parent="1" source="s21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" target="s22" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2b" edge="1" parent="1" source="s21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="s23" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="860" y="435"/>
+                            <mxPoint x="1120" y="435"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="q2" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="g2" value="Запрос данных в шарде 2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;verticalAlign=top;fillColor=none;strokeColor=#9673a6;fontStyle=1;" value="Replica set shard3 (3 реплики)" vertex="1">
+                    <mxGeometry height="150" width="390" x="800" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="s31" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#c3a6d8;strokeColor=#9673a6;fontStyle=1;" value="shard3-1&lt;br&gt;PRIMARY&lt;br&gt;:27020" vertex="1">
+                    <mxGeometry height="70" width="90" x="815" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="s32" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3-2&lt;br&gt;SECONDARY&lt;br&gt;:27020" vertex="1">
+                    <mxGeometry height="70" width="90" x="945" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="s33" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="shard3-3&lt;br&gt;SECONDARY&lt;br&gt;:27020" vertex="1">
+                    <mxGeometry height="70" width="90" x="1075" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3a" edge="1" parent="1" source="s31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;" target="s32" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r3b" edge="1" parent="1" source="s31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="s33" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="860" y="680"/>
+                            <mxPoint x="1120" y="680"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="q3" edge="1" parent="1" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;startArrow=classic;" target="g3" value="Запрос данных в шарде 3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="700" y="380"/>
+                            <mxPoint x="700" y="625"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,35 +1,16 @@
-# pymongo-api
+# Lesson 4 - Sharding
 
-## Как запустить
+## Как запустить кластер
 
-Запускаем mongodb и приложение
+Перейдите к [инструкции](mongo-sharding-replication-caching/README.md) и пройдите её в директории `mongo-sharding-replication-caching`
 
-```shell
-docker compose up -d
-```
+## Диаграммы
 
-Заполняем mongodb данными
+Финальная диаграмма находится в [sharding+replication+caching+apigateway+cdn.drawio](sharding+replication+caching+apigateway+cdn.drawio)
 
-```shell
-./scripts/mongo-init.sh
-```
+Промежуточные диаграммы можно посмотреть в
 
-## Как проверить
-
-### Если вы запускаете проект на локальной машине
-
-Откройте в браузере http://localhost:8080
-
-### Если вы запускаете проект на предоставленной виртуальной машине
-
-Узнать белый ip виртуальной машины
-
-```shell
-curl --silent http://ifconfig.me
-```
-
-Откройте в браузере http://<ip виртуальной машины>:8080
-
-## Доступные эндпоинты
-
-Список доступных эндпоинтов, swagger http://<ip виртуальной машины>:8080/docs
+- [sharding.drawio](sharding.drawio)
+- [sharding+replication.drawio](sharding+replication.drawio)
+- [sharding+replication+caching.drawio](sharding+replication+caching.drawio)
+- [sharding+replication+caching+apigateway.drawio](sharding+replication+caching+apigateway.drawio)
